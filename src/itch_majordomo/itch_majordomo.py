@@ -62,10 +62,14 @@ class ItchMajordomo:
         uploaders = self.driver.find_elements(By.CLASS_NAME, "uploader")
         self.logger.info(f"Found {len(uploaders)} upload entries")
         
+        uploader_fnames = []
+
         updated = False
         for uploader in uploaders:
             fname_elem = uploader.find_element(By.CLASS_NAME, "upload_fname")
             filename = fname_elem.text
+
+            uploader_fnames.append(filename)
             
             if filename in name_mappings:
                 display_input = uploader.find_element(
@@ -82,7 +86,8 @@ class ItchMajordomo:
                 updated = True
         
         if not updated:
-            self.logger.warning("No matching files found to update")
+            # show filenames for debugging
+            self.logger.warning(f"No matching files found to update; found {', '.join(uploader_fnames)}, looking for {', '.join(name_mappings.keys())}")
             return False
             
         # Save the changes

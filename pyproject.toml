@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "itch-majordomo"
-version = "0.1.0"
+version = "0.1.1"
 description = "Automation tools for itch.io game management"
 authors = ["Ben Rog-Wilhelm <zorba-github@pavlovian.net>"]
 readme = "README.md"
